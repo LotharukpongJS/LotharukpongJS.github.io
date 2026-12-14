@@ -3,12 +3,12 @@ title: "curriculum vitae"
 author:
   firstname: Jaruwatana Sodai
   lastname: Lotharukpong
-  address: "Max-Planck-Ring 5, 72076 Tübingen"
-  position: "Doctoral Researcher・Evolutionary Genomics・Bioinformatics・Developmental Biology"
+  address: "Developmental Genomics, Centre for Organismal Studies, Im Neuenheimer Feld 230, 69120 Heidelberg, Germany"
+  position: "Postdoctoral Fellow・Single Cell Genomics・Evo-Devo・Bioinformatics"
   contacts:
     - icon: fa brands envelope
-      text: jlotharukpong@tuebingen.mpg.de
-      url: "jlotharukpong@tuebingen.mpg.de"
+      text: sodai.lotharukpong@cos.uni-heidelberg.de
+      url: "sodai.lotharukpong@cos.uni-heidelberg.de"
     - icon: fa brands orcid
       text: 0000-0002-3475-0980
       url: https://orcid.org/0000-0002-3475-0980
@@ -21,10 +21,10 @@ brand:
     fonts:
       - family: PT Sans
         source: google
-        weight: [100, 400, 700]
+        weight: [100, 400, 600]
       - family: PT Sans
         source: google
-        weight: [100, 400, 700]
+        weight: [100, 400, 600]
         style: [normal, italic]
     base: PT Sans
   color:
@@ -40,6 +40,10 @@ brand:
 
 {{< yaml assets/yml/education.yml >}}
 
+## Research Experience
+
+{{< yaml assets/yml/work.yml >}}
+
 ## Publications
 
 {{< yaml assets/yml/publication.yml >}}
@@ -47,14 +51,6 @@ brand:
 ## Additional Articles
 
 {{< yaml assets/yml/additional_articles.yml >}}
-
-<!-- ## Papers in Preparation -->
-
-<!-- {{< yaml assets/yml/pre_publication.yml >}} -->
-
-## Research Experience
-
-{{< yaml assets/yml/work.yml >}}
 
 ## Skills
 

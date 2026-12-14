@@ -11,7 +11,7 @@ My curiosity lies on the other side of the coin --- what sets the **limits** to 
 
 One clue is in the developmental processes that create each organism in the first place. Yet how exactly does development shape evolution, and to what extent can findings from established model systems be generalised across the tree of life?
 
-As a doctoral researcher at the [Max Planck Institute for Biology](https://www.bio.mpg.de/) (Tübingen, Germany), I seek answers to these biological questions through bioinformatics research using [brown algae](brown_algae.html) as a model system.
+As a postdoctoral fellow at the [Centre of Organismal Studies](https://www.cos.uni-heidelberg.de/de), Heidelberg University, I seek answers to these biological questions through bioinformatics research using close relatives of the lab model zebrafish (*Danio rerio*) as a comparative model system.
 
 ## bioinformatics
 
@@ -31,7 +31,7 @@ Contributions to open-source bioinformatic software applications.
 
 I am not just bound to my computer. Here are some of my field adventures.
 
-Algal sample collection in St. Abbs, Scotland.
+Algal sample collection in St. Abbs, Scotland, during my PhD in Bioinformatics with brown algae (see [why brown algae?](brown_algae.html))
 
 <img src="images/PXL_20230821_151113739.jpg" alt="The sea over St. Abbs." width="200"/> <img src="images/PXL_20230822_120843250.jpg" alt="Tide pool" width="200"/> <img src="images/PXL_20230823_163653386.MP.jpg" alt="Ectocarpus." width="200"/>
 

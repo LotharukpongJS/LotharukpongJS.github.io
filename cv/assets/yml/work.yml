@@ -1,8 +1,13 @@
+saunder_postdoc:
+  title: Postdoctoral Fellow
+  location: Heidelberg, Germany
+  date: 2026 - current
+  description: *Cell type evolution in _Danio_ species* #linebreak() Jun-Prof. Lauren Saunders (Centre for Organismal Studies, Heidelberg University)
 coelho_phd:
   title: Ph.D. Thesis
   location: Tübingen, Germany
-  date: 2021 - current
-  description: *Evolutionary transcriptomics in brown algae* #linebreak() Prof. Susana Coehlo\* & Dr. Hajk-Georg Drost (Max Planck Institute for Biology Tübingen)
+  date: 2021 - 2026
+  description: *Evolutionary and developmental transcriptomics in brown algae* #linebreak() Prof. Susana Coehlo\* & Dr. Hajk-Georg Drost (Max Planck Institute for Biology Tübingen)
 benito_intern:
   title: Master's Thesis
   location: Cambridge, UK

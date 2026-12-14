@@ -39,7 +39,7 @@ a:hover {
 }
 
 .animated-title::before {
-    content: "ꙩ ꙫ ө ꚛ ꙮ ༗"; /* Default full text */
+    content: "ꙩ ꙫ ө ꚛ ꙮ 𓆟"; /* Default full text */
     visibility: visible; /* Prevents layout shift */
     display: block;
     text-align: left;
@@ -55,5 +55,5 @@ a:hover {
     40% { content: "ꙩ ꙫ ө"; }
     60% { content: "ꙩ ꙫ ө ꚛ"; }
     80% { content: "ꙩ ꙫ ө ꚛ ꙮ"; }
-    100% { content: "ꙩ ꙫ ө ꚛ ꙮ ༗"; }
+    100% { content: "ꙩ ꙫ ө ꚛ ꙮ 𓆟"; }
 }

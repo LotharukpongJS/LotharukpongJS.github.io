@@ -4,7 +4,7 @@
     "href": "brown_algae.html",
     "title": "brown algae",
     "section": "",
-    "text": "You might be wondering: why brown algae?\nI find them super interesting due to one key fact: they evolved complex multicellularity independently of animals, plants, fungi and red algae.\nAs such, these organisms give a unique lens into the principles of development and evolution of multicellularity."
+    "text": "You might be wondering: why brown algae?\nI worked with them during my PhD because I find them super interesting due to one key fact: they evolved complex multicellularity independently of animals, plants, fungi and red algae.\nAs such, these organisms give a unique lens into the principles of development and evolution of multicellularity."
   },
   {
     "objectID": "brown_algae.html#footnotes",
@@ -18,7 +18,7 @@
     "href": "index.html",
     "title": "natural philosophy on a laptop",
     "section": "",
-    "text": "Ever since ancient times, the incredible diversity of life forms on our planet has inspired us to ask: what creates this biodiversity?\nMy curiosity lies on the other side of the coin — what sets the limits to this biodiversity?\nOne clue is in the developmental processes that create each organism in the first place. Yet how exactly does development shape evolution, and to what extent can findings from established model systems be generalised across the tree of life?\nAs a doctoral researcher at the Max Planck Institute for Biology (Tübingen, Germany), I seek answers to these biological questions through bioinformatics research using brown algae as a model system."
+    "text": "Ever since ancient times, the incredible diversity of life forms on our planet has inspired us to ask: what creates this biodiversity?\nMy curiosity lies on the other side of the coin — what sets the limits to this biodiversity?\nOne clue is in the developmental processes that create each organism in the first place. Yet how exactly does development shape evolution, and to what extent can findings from established model systems be generalised across the tree of life?\nAs a postdoctoral fellow at the Centre of Organismal Studies, Heidelberg University, I seek answers to these biological questions through bioinformatics research using close relatives of the lab model zebrafish (Danio rerio) as a comparative model system."
   },
   {
     "objectID": "index.html#bioinformatics",
@@ -32,14 +32,14 @@
     "href": "index.html#and-in-the-field",
     "title": "natural philosophy on a laptop",
     "section": "… and in the field",
-    "text": "… and in the field\nI am not just bound to my computer. Here are some of my biological adventures.\nAlgal sample collection in St. Abbs, Scotland."
+    "text": "… and in the field\nI am not just bound to my computer. Here are some of my field adventures.\nAlgal sample collection in St. Abbs, Scotland, during my PhD in Bioinformatics with brown algae (see why brown algae?)"
   },
   {
-    "objectID": "index.html#publications-and-preprints",
-    "href": "index.html#publications-and-preprints",
+    "objectID": "index.html#publications",
+    "href": "index.html#publications",
     "title": "natural philosophy on a laptop",
-    "section": "publications and preprints",
-    "text": "publications and preprints\n\nLotharukpong, J. S., Zheng, M., Luthringer, R., Liesner, D., Drost, H-G., & Coelho, S. M. (2024). A transcriptomic hourglass in brown algae. Nature 635, 129–135\nBarrera-Redondo, J., Lotharukpong, J. S., Drost, H-G., & Coelho, S. M. (2023). Uncovering gene-family founder events during major evolutionary transitions in animals, plants and fungi using GenEra. Genome Biology, 24(1), 54.\nManley, B. F., Lotharukpong, J. S., Barrera-Redondo, J., Llewellyn, T., Yildirir, G., Sperschneider, J., … & Dallaire, A. (2023). A highly contiguous genome assembly reveals sources of genomic novelty in the symbiotic fungus Rhizophagus irregularis. G3: Genes, Genomes, Genetics, 13(6), jkad077."
+    "section": "publications",
+    "text": "publications\n\nVigneau, J.*, Lotharukpong, J.S.*, Pengfei, L., Luthringer, R., Lombard, B., Loew, D., Haas, F.B., Borg, M., & Coelho, S.M. (2026). Evolution of a distinct chromatin regulatory landscape in brown algae. Nature Ecology & Evolution 10, 779–793. (*equal contribution)\nLotharukpong, J.S., Zheng, M., Luthringer, R., Liesner, D., Drost, H-G., & Coelho, S.M. (2024). A transcriptomic hourglass in brown algae. Nature 635, 129–135.\nBarrera-Redondo, J., Lotharukpong, J.S., Drost, H-G., & Coelho, S.M. (2023). Uncovering gene-family founder events during major evolutionary transitions in animals, plants and fungi using GenEra. Genome Biology, 24(1), 54.\nManley, B.F., Lotharukpong, J.S., Barrera-Redondo, J., Llewellyn, T., Yildirir, G., Sperschneider, J., … & Dallaire, A. (2023). A highly contiguous genome assembly reveals sources of genomic novelty in the symbiotic fungus Rhizophagus irregularis. G3: Genes, Genomes, Genetics, 13(6), jkad077.\n\n\npreprints and other articles\n\nLotharukpong, J.S., Zheng, M., Luthringer, R., Liesner, D., Bogaert, K.A., Hoshino, M., López-Gómez, E., Fernández-Pozo, N., Haas, F.B. & Coelho, S.M. (2026). Regulatory innovation and transcriptome turnover drive the evolution of multicellularity in brown algae. preprint at bioRxiv\nLotharukpong, J.S. & Coelho, S.M. (2026). Flexible paths to multicellularity. Nature\nLotharukpong, J.S., Laumer, C.E., & Gutierrez, E.B. (2025). Phylogenetic discordance and genic innovation at the emergence of modern cephalochordates. preprint at bioRxiv\n\nSee also on google scholar"
   },
   {
     "objectID": "index.html#media",
@@ -53,7 +53,14 @@
     "href": "about.html",
     "title": "about me",
     "section": "",
-    "text": "I was born in Kagoshima (Japan), grew up in Bangkok (Thailand) and studied in London (BSc. in Biological Sciences from Imperial College London) and Cambridge (MPhil in Zoology from University of Cambridge). I am now based in southern Germany at the Max Planck Institute for Biology in Tübingen, working towards a PhD in Bioinformatics.\n\n\n\n\n\n\n\n\n\nPhD supervisors: Susana Coelho (director::Department for Algal Development and Evolution) and Hajk-Georg Drost (group leader::Computational Biology Group, now associate professor in Dundee).\nAside from my direct research projects, I am generally interested in bioinformatics, developmental biology and informations-thinking in biology.\nSee more: ORCID :: google scholar :: Bluesky :: X/twitter"
+    "text": "I was born in Kagoshima (Japan), grew up in Bangkok (Thailand) and studied in London (BSc. in Biological Sciences from Imperial College London), Cambridge (MPhil in Zoology from University of Cambridge) and Tübingen (PhD in Bioinformatics from Max Planck Institute for Biology Tübingen, summa cum laude)1.\nI am now based in Heidelberg at the Centre for Organismal Studies (Heidelberg University) in the lab of Lauren Saunders.\nAside from my direct research projects, I am generally interested in bioinformatics, developmental biology and informations-thinking in biology.\nSee more: ORCID :: google scholar :: Bluesky :: X/twitter"
+  },
+  {
+    "objectID": "about.html#footnotes",
+    "href": "about.html#footnotes",
+    "title": "about me",
+    "section": "Footnotes",
+    "text": "Footnotes\n\n\nPhD supervisors: Susana Coelho (director::Department for Algal Development and Evolution) and Hajk-Georg Drost (group leader::Computational Biology Group, now associate professor in Dundee).↩︎"
   },
   {
     "objectID": "cv/cv.html",
@@ -70,18 +77,25 @@
     "text": "{{&lt; yaml assets/yml/education.yml &gt;}}"
   },
   {
-    "objectID": "cv/cv.html#publications",
-    "href": "cv/cv.html#publications",
-    "title": "curriculum vitae",
-    "section": "Publications",
-    "text": "Publications\n{{&lt; yaml assets/yml/publication.yml &gt;}}\ntext: “* denotes equal contribution”\n\nAdditional Articles\n{{&lt; yaml assets/yml/additional_articles.yml &gt;}}"
-  },
-  {
     "objectID": "cv/cv.html#research-experience",
     "href": "cv/cv.html#research-experience",
     "title": "curriculum vitae",
     "section": "Research Experience",
     "text": "Research Experience\n{{&lt; yaml assets/yml/work.yml &gt;}}"
+  },
+  {
+    "objectID": "cv/cv.html#publications",
+    "href": "cv/cv.html#publications",
+    "title": "curriculum vitae",
+    "section": "Publications",
+    "text": "Publications\n{{&lt; yaml assets/yml/publication.yml &gt;}}"
+  },
+  {
+    "objectID": "cv/cv.html#additional-articles",
+    "href": "cv/cv.html#additional-articles",
+    "title": "curriculum vitae",
+    "section": "Additional Articles",
+    "text": "Additional Articles\n{{&lt; yaml assets/yml/additional_articles.yml &gt;}}"
   },
   {
     "objectID": "cv/cv.html#skills",
@@ -96,124 +110,5 @@
     "title": "curriculum vitae",
     "section": "Awards",
     "text": "Awards\n{{&lt; yaml assets/yml/award.yml &gt;}}"
-  },
-  {
-    "objectID": "index.html#preprints-and-other-articles",
-    "href": "index.html#preprints-and-other-articles",
-    "title": "natural philosophy on a laptop",
-    "section": "preprints and other articles",
-    "text": "preprints and other articles\n\nLotharukpong, J. S. & Coelho, S. (2026). Flexible paths to multicellularity Nature\nLotharukpong, J. S., Laumer, C. E., & Gutierrez, E. B. (2025). Phylogenetic discordance and genic innovation at the emergence of modern cephalochordates. preprint at bioRxiv\nVigneau, J.*, Lotharukpong, J. S.*, Pengfei, L., Luthringer, R., Lombard, B., Loew, D., Haas, F. B., Borg, M., & Coelho, S. M. (2025). Rewiring of chromatin regulation underlies the evolution of brown algal multicellularity. preprint at bioRxiv (*equal contribution)\n\nSee also on google scholar"
-  },
-  {
-    "objectID": "index.html#publications",
-    "href": "index.html#publications",
-    "title": "natural philosophy on a laptop",
-    "section": "publications",
-    "text": "publications\n\nLotharukpong, J. S., Zheng, M., Luthringer, R., Liesner, D., Drost, H-G., & Coelho, S. M. (2024). A transcriptomic hourglass in brown algae. Nature 635, 129–135\nBarrera-Redondo, J., Lotharukpong, J. S., Drost, H-G., & Coelho, S. M. (2023). Uncovering gene-family founder events during major evolutionary transitions in animals, plants and fungi using GenEra. Genome Biology, 24(1), 54.\nManley, B. F., Lotharukpong, J. S., Barrera-Redondo, J., Llewellyn, T., Yildirir, G., Sperschneider, J., … & Dallaire, A. (2023). A highly contiguous genome assembly reveals sources of genomic novelty in the symbiotic fungus Rhizophagus irregularis. G3: Genes, Genomes, Genetics, 13(6), jkad077.\n\n\npreprints and other articles\n\nLotharukpong, J. S. & Coelho, S. (2026). Flexible paths to multicellularity Nature\nLotharukpong, J. S., Laumer, C. E., & Gutierrez, E. B. (2025). Phylogenetic discordance and genic innovation at the emergence of modern cephalochordates. preprint at bioRxiv\nVigneau, J.*, Lotharukpong, J. S.*, Pengfei, L., Luthringer, R., Lombard, B., Loew, D., Haas, F. B., Borg, M., & Coelho, S. M. (2025). Rewiring of chromatin regulation underlies the evolution of brown algal multicellularity. preprint at bioRxiv (*equal contribution)\n\nSee also on google scholar"
-  },
-  {
-    "objectID": "cv/template-typstcv.html#publications",
-    "href": "cv/template-typstcv.html#publications",
-    "title": "Albert Einstein’s CV",
-    "section": "Publications",
-    "text": "Publications"
-  },
-  {
-    "objectID": "cv/template-typstcv.html#work-experience",
-    "href": "cv/template-typstcv.html#work-experience",
-    "title": "Albert Einstein’s CV",
-    "section": "Work Experience",
-    "text": "Work Experience"
-  },
-  {
-    "objectID": "cv/template-typstcv.html#awards",
-    "href": "cv/template-typstcv.html#awards",
-    "title": "Albert Einstein’s CV",
-    "section": "Awards",
-    "text": "Awards"
-  },
-  {
-    "objectID": "cv/template-typstcv.html#skills",
-    "href": "cv/template-typstcv.html#skills",
-    "title": "Albert Einstein’s CV",
-    "section": "Skills",
-    "text": "Skills"
-  },
-  {
-    "objectID": "cv_old/cv.html",
-    "href": "cv_old/cv.html",
-    "title": "curriculum vitae",
-    "section": "",
-    "text": "{{&lt; yaml assets/yml/education.yml &gt;}}"
-  },
-  {
-    "objectID": "cv_old/cv.html#education",
-    "href": "cv_old/cv.html#education",
-    "title": "curriculum vitae",
-    "section": "",
-    "text": "{{&lt; yaml assets/yml/education.yml &gt;}}"
-  },
-  {
-    "objectID": "cv_old/cv.html#publications",
-    "href": "cv_old/cv.html#publications",
-    "title": "curriculum vitae",
-    "section": "Publications",
-    "text": "Publications\n{{&lt; yaml assets/yml/publication.yml &gt;}}"
-  },
-  {
-    "objectID": "cv_old/cv.html#additional-articles",
-    "href": "cv_old/cv.html#additional-articles",
-    "title": "curriculum vitae",
-    "section": "Additional Articles",
-    "text": "Additional Articles\n{{&lt; yaml assets/yml/additional_articles.yml &gt;}}"
-  },
-  {
-    "objectID": "cv_old/cv.html#research-experience",
-    "href": "cv_old/cv.html#research-experience",
-    "title": "curriculum vitae",
-    "section": "Research Experience",
-    "text": "Research Experience\n{{&lt; yaml assets/yml/work.yml &gt;}}"
-  },
-  {
-    "objectID": "cv_old/cv.html#skills",
-    "href": "cv_old/cv.html#skills",
-    "title": "curriculum vitae",
-    "section": "Skills",
-    "text": "Skills\n{{&lt; yaml assets/yml/skill.yml &gt;}}"
-  },
-  {
-    "objectID": "cv_old/cv.html#awards",
-    "href": "cv_old/cv.html#awards",
-    "title": "curriculum vitae",
-    "section": "Awards",
-    "text": "Awards\n{{&lt; yaml assets/yml/award.yml &gt;}}"
-  },
-  {
-    "objectID": "cv_old/template-typstcv.html#publications",
-    "href": "cv_old/template-typstcv.html#publications",
-    "title": "Albert Einstein’s CV",
-    "section": "Publications",
-    "text": "Publications"
-  },
-  {
-    "objectID": "cv_old/template-typstcv.html#work-experience",
-    "href": "cv_old/template-typstcv.html#work-experience",
-    "title": "Albert Einstein’s CV",
-    "section": "Work Experience",
-    "text": "Work Experience"
-  },
-  {
-    "objectID": "cv_old/template-typstcv.html#awards",
-    "href": "cv_old/template-typstcv.html#awards",
-    "title": "Albert Einstein’s CV",
-    "section": "Awards",
-    "text": "Awards"
-  },
-  {
-    "objectID": "cv_old/template-typstcv.html#skills",
-    "href": "cv_old/template-typstcv.html#skills",
-    "title": "Albert Einstein’s CV",
-    "section": "Skills",
-    "text": "Skills"
   }
 ]

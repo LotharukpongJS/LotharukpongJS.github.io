@@ -7,7 +7,11 @@ lang: en-GB
 
 ![](images/aboutme.png)
 
-I was born in Kagoshima (Japan), grew up in Bangkok (Thailand) and studied in London (BSc. in Biological Sciences from [Imperial College London](https://www.imperial.ac.uk/)) and Cambridge (MPhil in Zoology from [University of Cambridge](https://www.cam.ac.uk/)). I am now based in southern Germany at the [Max Planck Institute for Biology](https://www.bio.mpg.de/) in Tübingen, working towards a PhD in Bioinformatics.
+I was born in Kagoshima (Japan), grew up in Bangkok (Thailand) and studied in London (BSc. in Biological Sciences from [Imperial College London](https://www.imperial.ac.uk/)), Cambridge (MPhil in Zoology from [University of Cambridge](https://www.cam.ac.uk/)) and Tübingen (PhD in Bioinformatics from [Max Planck Institute for Biology Tübingen](https://www.bio.mpg.de/), *summa cum laude*)[^1].
+
+[^1]: PhD supervisors: Susana Coelho (director::[Department for Algal Development and Evolution](https://www.bio.mpg.de/48867/algal-development-and-evolution-s)) and Hajk-Georg Drost (group leader::[Computational Biology Group](https://drostlab.com/), now associate professor in Dundee).
+
+I am now based in Heidelberg at the [Centre for Organismal Studies](https://www.cos.uni-heidelberg.de/de) (Heidelberg University) in the lab of [Lauren Saunders](https://www.saunders-lab.com).
 
 ```{r}
 #| label: load-packages
@@ -31,7 +35,8 @@ events <- tribble(
   "school", 13.7563, 100.5018,
   "undergrad", 51.5072, -0.1276,
   "masters", 52.1951, 0.1313,
-  "current/PhD", 48.5216, 9.0576
+  "PhD", 48.5216, 9.0576,
+  "Postdoc", 49.3988, 8.6724
 )
 
 events_sf <- st_as_sf(events, coords = c("lng", "lat"), crs = 4326)
@@ -71,8 +76,6 @@ ggplot() +
     "Other" = scales::alpha("#EB8317", 0.1)))
 
 ```
-
-PhD supervisors: Susana Coelho (director::[Department for Algal Development and Evolution](https://www.bio.mpg.de/48867/algal-development-and-evolution-s)) and Hajk-Georg Drost (group leader::[Computational Biology Group](https://drostlab.com/), now associate professor in Dundee).
 
 Aside from my direct research projects, I am generally interested in bioinformatics, developmental biology and informations-thinking in biology.
 
