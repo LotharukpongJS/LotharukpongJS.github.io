@@ -11,7 +11,7 @@ I was born in Kagoshima (Japan), grew up in Bangkok (Thailand) and studied in Lo
 
 [^1]: PhD supervisors: Susana Coelho (director::[Department for Algal Development and Evolution](https://www.bio.mpg.de/48867/algal-development-and-evolution-s)) and Hajk-Georg Drost (group leader::[Computational Biology Group](https://drostlab.com/), now associate professor in Dundee).
 
-I am now based in Heidelberg at the [Centre for Organismal Studies](https://www.cos.uni-heidelberg.de/de) (Heidelberg University) in the lab of [Lauren Saunders](https://www.saunders-lab.com).
+I am now based in Heidelberg at the [Centre for Organismal Studies](https://www.cos.uni-heidelberg.de/de) (Heidelberg University) in the lab of [Lauren Saunders](https://www.saunders-lab.com). I am funded through the [Health + Life Science Alliance *Heidelberg Mannheim*](https://www.health-life-sciences.de)*.*
 
 ```{r}
 #| label: load-packages

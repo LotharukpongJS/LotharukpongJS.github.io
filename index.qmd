@@ -11,7 +11,7 @@ My curiosity lies on the other side of the coin --- what sets the **limits** to 
 
 One clue is in the developmental processes that create each organism in the first place. Yet how exactly does development shape evolution, and to what extent can findings from established model systems be generalised across the tree of life?
 
-As a postdoctoral fellow at the [Centre of Organismal Studies](https://www.cos.uni-heidelberg.de/de), Heidelberg University, I seek answers to these biological questions through bioinformatics research using close relatives of the lab model zebrafish (*Danio rerio*) as a comparative model system.
+As a postdoctoral fellow at the [Centre of Organismal Studies](https://www.cos.uni-heidelberg.de/de), Heidelberg University, in the lab of [Lauren Saunders](https://www.saunders-lab.com), I seek answers to these biological questions through bioinformatics research using close relatives of the lab model zebrafish (*Danio rerio*) as a comparative model system.
 
 ## bioinformatics
 
