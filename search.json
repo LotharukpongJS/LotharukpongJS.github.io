@@ -4,7 +4,7 @@
     "href": "brown_algae.html",
     "title": "brown algae",
     "section": "",
-    "text": "You might be wondering: why brown algae?\nI find them super interesting due to one key fact: they evolved complex multicellularity independently of animals, plants, fungi and red algae.\nAs such, these organisms give a unique lens into the principles of development and evolution of multicellularity."
+    "text": "You might be wondering: why brown algae?\nI worked with them during my PhD because I find them super interesting due to one key fact: they evolved complex multicellularity independently of animals, plants, fungi and red algae.\nAs such, these organisms give a unique lens into the principles of development and evolution of multicellularity."
   },
   {
     "objectID": "brown_algae.html#footnotes",
@@ -18,7 +18,7 @@
     "href": "index.html",
     "title": "natural philosophy on a laptop",
     "section": "",
-    "text": "Ever since ancient times, the incredible diversity of life forms on our planet has inspired us to ask: what creates this biodiversity?\nMy curiosity lies on the other side of the coin — what sets the limits to this biodiversity?\nOne clue is in the developmental processes that create each organism in the first place. Yet how exactly does development shape evolution, and to what extent can findings from established model systems be generalised across the tree of life?\nAs a doctoral researcher at the Max Planck Institute for Biology (Tübingen, Germany), I seek answers to these biological questions through bioinformatics research using brown algae as a model system."
+    "text": "Ever since ancient times, the incredible diversity of life forms on our planet has inspired us to ask: what creates this biodiversity?\nMy curiosity lies on the other side of the coin — what sets the limits to this biodiversity?\nOne clue is in the developmental processes that create each organism in the first place. Yet how exactly does development shape evolution, and to what extent can findings from established model systems be generalised across the tree of life?\nAs a postdoctoral fellow at the Centre of Organismal Studies, Heidelberg University, I seek answers to these biological questions through bioinformatics research using close relatives of the lab model zebrafish (Danio rerio) as a comparative model system."
   },
   {
     "objectID": "index.html#bioinformatics",
@@ -32,7 +32,7 @@
     "href": "index.html#and-in-the-field",
     "title": "natural philosophy on a laptop",
     "section": "… and in the field",
-    "text": "… and in the field\nI am not just bound to my computer. Here are some of my field adventures.\nAlgal sample collection in St. Abbs, Scotland."
+    "text": "… and in the field\nI am not just bound to my computer. Here are some of my field adventures.\nAlgal sample collection in St. Abbs, Scotland, during my PhD in Bioinformatics with brown algae (see why brown algae?)"
   },
   {
     "objectID": "index.html#publications",
@@ -53,6 +53,13 @@
     "href": "about.html",
     "title": "about me",
     "section": "",
-    "text": "I was born in Kagoshima (Japan), grew up in Bangkok (Thailand) and studied in London (BSc. in Biological Sciences from Imperial College London) and Cambridge (MPhil in Zoology from University of Cambridge). I am now based in southern Germany at the Max Planck Institute for Biology in Tübingen, working towards a PhD in Bioinformatics.\n\n\n\n\n\n\n\n\n\nPhD supervisors: Susana Coelho (director::Department for Algal Development and Evolution) and Hajk-Georg Drost (group leader::Computational Biology Group, now associate professor in Dundee).\nAside from my direct research projects, I am generally interested in bioinformatics, developmental biology and informations-thinking in biology.\nSee more: ORCID :: google scholar :: Bluesky :: X/twitter"
+    "text": "I was born in Kagoshima (Japan), grew up in Bangkok (Thailand) and studied in London (BSc. in Biological Sciences from Imperial College London), Cambridge (MPhil in Zoology from University of Cambridge) and Tübingen (PhD in Bioinformatics from Max Planck Institute for Biology in Tübingen, summa cum laude)1.\nI am now based in Heidelberg at the Centre of Organismal Studies (Heidelberg University) in the lab of Lauren Saunders.\nAside from my direct research projects, I am generally interested in bioinformatics, developmental biology and informations-thinking in biology.\nSee more: ORCID :: google scholar :: Bluesky :: X/twitter"
+  },
+  {
+    "objectID": "about.html#footnotes",
+    "href": "about.html#footnotes",
+    "title": "about me",
+    "section": "Footnotes",
+    "text": "Footnotes\n\n\nPhD supervisors: Susana Coelho (director::Department for Algal Development and Evolution) and Hajk-Georg Drost (group leader::Computational Biology Group, now associate professor in Dundee).↩︎"
   }
 ]
