@@ -150,24 +150,432 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p>You might be wondering: why brown algae?</p>
+<div id="dna-spacer" aria-hidden="true">
+
+</div>
 <p>I worked with them during my PhD because I find them super interesting due to one key fact: they evolved complex multicellularity independently of animals, plants, fungi and red algae.</p>
 <p>As such, these organisms give a <strong>unique lens</strong> into the <strong>principles</strong> of development and evolution of multicellularity.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://upload.wikimedia.org/wikipedia/commons/8/8e/Kelp-forest-Monterey.jpg" class="img-fluid figure-img"></p>
-<figcaption><em>Macrocystis pyrifera</em> at a kelp forest exhibit<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></figcaption>
-</figure>
-</div>
 
 
 
+</main> <!-- /main -->
+<!-- Animated ATGC background, adapted from images/dna-bg.html (Zebrafish and Fucus shapes and colours),
+     plus a skyline of four landmarks for the about page (a Darwin-style tree is kept, commented out).
+     Included on every page through `include-after-body` in _quarto.yml.
+     Zebrafish: home.   Landmarks: about me.   Fucus: why brown algae?
+     The canvas covers the whole page and scrolls with it.
+     Layout: a page can contain <div id="dna-spacer"></div> where the drawing should sit. Its height is set here from
+     the size of the drawing (which depends on screen width), and the drawing is centred vertically inside it, so text
+     never covers it and no blank lines are needed. Pages without a spacer fall back to a viewport-relative position. -->
+<canvas id="dna-bg" style="position:absolute;top:0;left:0;z-index:-1;pointer-events:none"></canvas>
+<script>
+(function () {
+// mode: 'fish' | 'fucus' | 'landmarks' | 'none' (plain DNA letters only)   [| 'tree' if re-enabled below]
+const mode = /brown_algae/.test(location.pathname) ? 'fucus'
+           : /about/.test(location.pathname)       ? 'landmarks' : 'fish';
+           // : /about/.test(location.pathname)    ? 'tree' : 'fish';   // tree version (also uncomment the tree code below)
+const cv  = document.getElementById('dna-bg');
+const ctx = cv.getContext('2d');
 
-<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+const FS = mode==='landmarks' ? 8 : mode==='fucus' ? 9 : 13;   // finer letter grid on these pages so the drawing can carry more detail
+const CW = FS * 0.615, CH = FS;
+const ALL = 'ATGCATGCATGCATGC', AT = 'ATATATATAT', GC = 'GCGCGCGCGC';
+let cols, rows, grid, VH;   // VH = viewport height
+let geo, anchorY;           // geo = size of the current drawing; anchorY = page y of its centre (fish, fucus) or ground (landmarks)
+const spacer = document.getElementById('dna-spacer');
 
-<ol>
-<li id="fn1"><p><a href="https://commons.wikimedia.org/w/index.php?curid=3140862">By Stef Maruch - kelp-forest.jpg, CC BY-SA 2.0</a><a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-</ol>
-</section></div></main> <!-- /main -->
+// Size of each drawing relative to its original size (change here to resize).
+const SCALE = { fish: 0.7, fucus: 0.7, landmarks: 0.5 };
+const PAD = 24;             // px of clear space above and below the drawing inside the spacer
+
+// Drawing geometry for a page width W: the sizes the region functions use, and how far the drawing reaches
+// above (up) and below (down) its anchor line, in px. Fallback anchor = where it sat before the spacer existed.
+function metrics(W) {
+  if (mode==='fish')  { const fw=W*0.255*SCALE.fish, fh=fw/3.85;
+    return {fw, fh, up:1.60*fh, down:1.36*fh, fallback:0.49}; }
+  if (mode==='fucus') { const sc=Math.min(W,VH)*0.28*SCALE.fucus;
+    return {sc, up:0.70*sc, down:1.10*sc, fallback:0.53}; }
+  if (mode==='landmarks') { const u=Math.min(W*0.11, VH*0.32)*SCALE.landmarks;
+    return {u, up:3.1*u, down:1.2*CH, fallback:0.90}; }
+  return {up:0, down:0, fallback:0.5};
+}
+
+// ── ZEBRAFISH (shape unchanged from images/dna-bg.html, scaled by SCALE.fish; centred on anchorY) ──
+function fishRegion(col, row) {
+  const px=(col+0.5)*CW, py=(row+0.5)*CH;
+  const fcx=cv.width*0.50, fcy=anchorY;
+  const fw=geo.fw, fh=geo.fh;
+  const x=(px-fcx)/fw, y=(py-fcy)/fh;
+  const bx=x+0.08;
+  if (bx*bx/0.86+y*y < 1) {
+    for (const sy of [-0.76,-0.38,0.0,0.38,0.76])
+      if (Math.abs(y-sy)<0.11) return 'fish_dark';
+    return 'fish_light';
+  }
+  if (Math.hypot(px-(fcx-0.70*fw),py-(fcy-0.08*fh)) < fh*0.13) return 'fish_eye';
+  if (x>0.80&&x<0.98&&Math.abs(y)<0.13) return 'fish_fin';
+  if (x>=0.92&&x<=1.38){const s=(x-0.92)*1.55;
+    if (y<-0.08&&y>-(0.10+s)) return 'fish_fin';
+    if (y> 0.08&&y< (0.10+s)) return 'fish_fin';}
+  if (x>-0.20&&x<0.68){const t=(x+0.20)/0.88,fH=0.62*Math.sin(t*Math.PI),bT=-Math.sqrt(Math.max(0,1-(x+0.08)**2/0.86));
+    if (y<bT&&y>bT-fH) return 'fish_fin';}
+  if (Math.hypot((x+0.49)/0.09,(y-1.05)/0.30)<1) return 'fish_fin';
+  return null;
+}
+
+// ── Shared by the landmarks and the Fucus: a mask drawn once on an offscreen canvas in key colours.
+//    It only covers the band of the page the drawing occupies; each letter cell takes the nearest key colour
+//    (from `keys`) at its centre pixel, or nothing where the mask is transparent.
+let lmMask = null, lmTop = 0, lmH = 0, maskCtx = null;
+function setupMask() {
+  lmTop = Math.max(0, Math.floor(anchorY - geo.up - PAD)); lmH = Math.ceil(anchorY + geo.down + PAD - lmTop);
+  const o = document.createElement('canvas'); o.width = cv.width; o.height = lmH;
+  maskCtx = o.getContext('2d');
+}
+function maskRegion(col, row, keys) {
+  const x = Math.floor((col+0.5)*CW), y = Math.floor((row+0.5)*CH) - lmTop;
+  if (y < 0 || y >= lmH || x >= cv.width) return null;
+  const i = (y*cv.width + x)*4;
+  if (lmMask[i+3] < 110) return null;
+  let best = null, bd = 1e9;
+  for (const k in keys) {
+    const d = (keys[k][0]-lmMask[i])**2 + (keys[k][1]-lmMask[i+1])**2 + (keys[k][2]-lmMask[i+2])**2;
+    if (d < bd) { bd = d; best = k; }
+  }
+  return best;
+}
+
+// ── FUCUS SERRATUS (serrated wrack, redrawn after a pressed specimen; scaled by SCALE.fucus, centred on anchorY) ──
+// A curved stipe runs into a main axis with a midrib; alternate side branches fork once or twice. Blades have
+// saw-toothed edges and midribs, and the tips of the terminal blades are lighter (receptacle colour).
+// Drawn once on an offscreen canvas in key colours (the maskRegion lookup below); the letter colours are COLOR.fuc_*.
+const FK = {   // key: [r,g,b of the key colour used in the mask]
+  fuc_mid:[0,0,0], fuc_stipe:[255,0,0], fuc_hold:[0,0,255], fuc_thallus:[0,200,0], fuc_recept:[255,255,0],
+};
+function buildFucusMask() {
+  setupMask();
+  const sc = geo.sc, ox = cv.width/2, oy = anchorY - lmTop;          // drawing units (sc) -> mask pixels
+  const key = k => `rgb(${FK[k][0]},${FK[k][1]},${FK[k][2]})`;
+  const g = maskCtx;
+  // Catmull-Rom through control points (units of sc); `per` samples per segment
+  function spline(p, per) {
+    const out = [];
+    for (let i = 0; i < p.length-1; i++) {
+      const p0 = p[Math.max(0,i-1)], p1 = p[i], p2 = p[i+1], p3 = p[Math.min(p.length-1,i+2)];
+      for (let k = 0; k < per; k++) { const t = k/per, t2 = t*t, t3 = t2*t;
+        out.push([0,1].map(d => 0.5*(2*p1[d] + (-p0[d]+p2[d])*t + (2*p0[d]-5*p1[d]+4*p2[d]-p3[d])*t2 + (-p0[d]+3*p1[d]-3*p2[d]+p3[d])*t3))); }
+    }
+    out.push(p[p.length-1]); return out;
+  }
+  // control points of a gently bending branch: start, heading a (deg, 0 = right, 90 = down), length, total bend (deg)
+  function arc(x, y, a, len, bend) {
+    const pts = [[x,y]], n = 4;
+    for (let i = 0; i < n; i++) { const h = (a + bend*(i+0.5)/n)*Math.PI/180;
+      x += Math.cos(h)*len/n; y += Math.sin(h)*len/n; pts.push([x,y]); }
+    return pts;
+  }
+  // One serrated blade along a path. Returns its samples and headings so that children can branch from it.
+  function blade(pts, hw, o = {}) {
+    const s = spline(pts, 10), N = s.length, d = [0];
+    for (let i = 1; i < N; i++) d.push(d[i-1] + Math.hypot(s[i][0]-s[i-1][0], s[i][1]-s[i-1][1]));
+    const L = d[N-1], tooth = o.tooth || 0.075;
+    const head = i => { const a = s[Math.max(0,i-1)], b = s[Math.min(N-1,i+1)]; return Math.atan2(b[1]-a[1], b[0]-a[0]); };
+    const L_ = [], R_ = [];
+    for (let i = 0; i < N; i++) {
+      const t = i/(N-1), h = head(i), nx = -Math.sin(h), ny = Math.cos(h);
+      const prof = (o.base ?? 0.18)*(1-t) + (1-(o.base ?? 0.18))*Math.sin(Math.PI*Math.pow(t, 0.8));
+      const w = hw*prof, fl = 0.72 + 0.55*((d[i]/tooth) % 1), fr = 0.72 + 0.55*((d[i]/tooth + 0.5) % 1);
+      L_.push([ox + (s[i][0] + nx*w*fl)*sc, oy + (s[i][1] + ny*w*fl)*sc]);
+      R_.push([ox + (s[i][0] - nx*w*fr)*sc, oy + (s[i][1] - ny*w*fr)*sc]);
+    }
+    const fill = (i0, i1, k) => { g.fillStyle = key(k); g.beginPath();
+      for (let i = i0; i <= i1; i++) g[i===i0?'moveTo':'lineTo'](...L_[i]);
+      for (let i = i1; i >= i0; i--) g.lineTo(...R_[i]);
+      g.closePath(); g.fill(); };
+    fill(0, N-1, o.key || 'fuc_thallus');
+    if (o.tip) fill(Math.floor(N*(1-o.tip)), N-1, 'fuc_recept');
+    g.strokeStyle = key('fuc_mid'); g.lineWidth = Math.max(5, 0.06*sc); g.lineCap = 'round'; g.lineJoin = 'round';
+    g.beginPath(); for (let i = 0; i < Math.floor(N*0.86); i++) g[i?'lineTo':'moveTo'](ox + s[i][0]*sc, oy + s[i][1]*sc); g.stroke();
+    return { s, head };
+  }
+  // A branch with optional child branches: kids = [fraction along parent, turn (deg), length, half-width]
+  function branch(x, y, a, len, bend, hw, kids = []) {
+    const b = blade(arc(x, y, a, len, bend), hw, { tip: kids.length ? 0 : 0.3 });
+    kids.forEach(([at, turn, l, w], j) => {
+      const i = Math.floor(at*(b.s.length-1)), [kx, ky] = b.s[i];
+      blade(arc(kx, ky, b.head(i)*180/Math.PI + turn, l, -turn*0.35), w, { tip: 0.32 });
+    });
+  }
+
+  // side branches (left and right of the main axis), then the axis, stipe and holdfast on top
+  branch( 0.08,  0.12,  -8, 0.80, -22, 0.140, [[0.50,-38,0.40,0.100],[0.78, 34,0.26,0.085]]);   // right, rising
+  branch( 0.05,  0.34,  14, 0.74,  28, 0.135, [[0.45,-30,0.36,0.100],[0.72, 30,0.28,0.085]]);   // right, drooping
+  branch( 0.02, -0.18, -42, 0.62, -12, 0.125, [[0.58, 38,0.26,0.090]]);                         // upper right
+  branch( 0.00, -0.04, 188, 0.86,  26, 0.140, [[0.48,-40,0.40,0.100],[0.78, 34,0.26,0.085]]);   // left, long
+  branch(-0.03, -0.34, 206, 0.60, -10, 0.120, [[0.60, 40,0.24,0.090]]);                         // upper left
+  branch(-0.08,  0.33, 196, 0.52,  14, 0.115, [[0.62,-32,0.22,0.080]]);                         // left, short
+  branch(-0.10,  0.60, 164, 0.72,  22, 0.130, [[0.50, 34,0.34,0.095],[0.78,-28,0.22,0.080]]);   // left, lower
+  // main blade with its midrib, ending in a fork
+  const main = blade([[0.0,0.46],[0.07,0.28],[0.08,0.08],[0.02,-0.15],[-0.03,-0.38],[-0.07,-0.6]], 0.14, { base: 0.35, tooth: 0.08 });
+  { const i = Math.floor(0.82*(main.s.length-1)), [kx, ky] = main.s[i];
+    blade(arc(kx, ky, main.head(i)*180/Math.PI + 30, 0.2, -8), 0.075, { tip: 0.4 }); }
+  // curved stipe and small holdfast
+  g.strokeStyle = key('fuc_stipe'); g.lineWidth = Math.max(5, 0.05*sc); g.lineCap = 'round'; g.lineJoin = 'round';
+  const st = spline([[0.18,1.0],[0.04,0.93],[-0.1,0.8],[-0.1,0.62],[0.0,0.46]], 10);
+  g.beginPath(); st.forEach(([x,y],i) => g[i?'lineTo':'moveTo'](ox + x*sc, oy + y*sc)); g.stroke();
+  g.fillStyle = key('fuc_hold'); g.beginPath(); g.arc(ox + 0.19*sc, oy + 1.0*sc, 0.05*sc, 0, 7); g.fill();
+
+  lmMask = g.getImageData(0, 0, cv.width, lmH).data;
+}
+
+// ── LANDMARKS: skyline, left to right: Sakurajima (Kagoshima), Wat Arun (Bangkok),
+//    King's College Chapel (Cambridge), Heidelberg Castle. Polygons are drawn once on an offscreen canvas
+//    in key colours; each letter cell takes the nearest key colour at its centre pixel.
+//    Everything is laid out in units u (see metrics), centred on the page, so the gaps scale with the drawing.
+//    Colours are from the site palette (#EB8317 orange, #F3C623 yellow, #10375C navy, #F4F6FF) and variants.
+const LM = {   // key: [r,g,b of the key colour used in the mask, displayed letter colour]
+  lm_navy:  [ 16, 55, 92, 'rgba(16,55,92,0.90)'],      // #10375C
+  lm_grey:  [100,120,140, 'rgba(16,55,92,0.65)'],      // greyer/transparent navy
+  lm_ash:   [200,205,215, 'rgba(16,55,92,0.32)'],      // faint navy (smoke)
+  lm_orange:[235,131, 23, 'rgba(235,131,23,0.95)'],    // #EB8317
+  lm_rust:  [160, 80, 15, 'rgba(180,95,20,0.92)'],     // darker orange
+  lm_red:   [190, 50, 40, 'rgba(188,58,44,0.92)'],     // red sandstone (Heidelberg)
+  lm_yellow:[243,198, 35, 'rgba(243,198,35,0.95)'],    // #F3C623
+  lm_sand:  [250,225,150, 'rgba(222,170,30,0.92)'],    // golden stone (kept legible on the pale background)
+  lm_green: [ 20, 80, 40, 'rgba(26,92,48,0.92)'],      // dark green: grass, forest
+  lm_green2:[ 90,150, 70, 'rgba(78,138,62,0.88)'],     // lighter green: forest highlights
+  lm_light: [244,246,255, 'rgba(244,246,255,1.00)'],   // #F4F6FF: windows / doors (blank holes)
+};
+function buildLandmarkMask() {
+  setupMask();
+  const g = maskCtx;
+  const u = geo.u, base = anchorY - lmTop;     // u = unit length; base = ground line in the mask
+  const mid = cv.width/2;
+  let cx = mid;
+  // y is measured upwards from the ground, in units of u; x from the current landmark's centre (cx)
+  const poly = (key, pts) => { g.fillStyle = `rgb(${LM[key][0]},${LM[key][1]},${LM[key][2]})`; g.beginPath();
+    pts.forEach(([x,y],i) => g[i?'lineTo':'moveTo'](cx + x*u, base - y*u)); g.closePath(); g.fill(); };
+  const rect = (key, x0, y0, x1, y1) => poly(key, [[x0,y0],[x1,y0],[x1,y1],[x0,y1]]);
+  const disc = (key, x, y, r) => { g.fillStyle = `rgb(${LM[key][0]},${LM[key][1]},${LM[key][2]})`; g.beginPath();
+    g.arc(cx + x*u, base - y*u, r*u, 0, 7); g.fill(); };
+  // a prang tier stack: n tiers from y0, half-width hw0 shrinking by dh per tier, tier height th (+ledge 0.05)
+  const prang = (x, y0, hw0, dh, n, th) => { for (let i = 0; i < n; i++) { const y = y0 + i*(th+0.05), hw = hw0 - i*dh;
+    rect('lm_sand', x-hw, y, x+hw, y+th); rect('lm_orange', x-hw-0.04, y+th, x+hw+0.04, y+th+0.05);
+    rect('lm_light', x-hw*0.4, y+th*0.25, x+hw*0.4, y+th*0.8); } };
+
+  // Turf: one letter row (turf, in units of u) under King's College Chapel and Heidelberg Castle only.
+  const turf = 1.2*CH/u;
+
+  // 1. Sakurajima: jagged twin-peaked cone, shaded east flank, gullies, glowing crater, lava streak,
+  //    forested foothills, ash plume drifting right
+  cx = mid - 5.4*u;
+  poly('lm_grey', [[-1.4,0],[-1.05,0.3],[-0.7,0.65],[-0.45,0.95],[-0.28,1.2],[-0.2,1.28],[-0.08,1.2],[0.05,1.12],
+                   [0.18,1.22],[0.3,1.36],[0.42,1.22],[0.62,0.95],[0.9,0.55],[1.15,0.25],[1.4,0]]);
+  poly('lm_navy', [[0.3,1.36],[0.42,1.22],[0.62,0.95],[0.9,0.55],[1.15,0.25],[1.4,0],[0.5,0],[0.4,0.55],[0.33,1.0]]);
+  for (const [x0,x1,y0,y1] of [[-0.18,-0.55,1.15,0.2],[-0.35,-0.85,1.0,0.25],[0.0,-0.25,1.05,0.2]])   // gullies
+    poly('lm_navy', [[x0,y0],[x0+0.1,y0],[x1+0.1,y1],[x1,y1]]);
+  poly('lm_orange', [[-0.08,1.2],[0.05,1.12],[0.18,1.22],[0.08,1.27]]);                                  // crater glow
+  poly('lm_orange', [[0.03,1.14],[0.13,1.14],[0.27,0.6],[0.17,0.6]]);                                    // lava streak
+  for (const [x,y] of [[-0.12,1.42],[0.22,1.55],[0.05,1.68]]) disc('lm_orange', x, y, 0.07);             // lava bombs
+  poly('lm_green', [[-1.45,0],[-1.2,0.14],[-0.9,0.24],[-0.55,0.32],[-0.2,0.24],[0.2,0.3],[0.6,0.26],[1.0,0.2],[1.45,0]]);
+  for (const x of [-1.1,-0.7,-0.25,0.2,0.65,1.05]) disc('lm_green2', x, 0.2, 0.09);
+  for (const [x,y,r,k] of [[0.05,1.5,0.2,'lm_grey'],[0.25,1.78,0.28,'lm_grey'],[0.6,2.1,0.34,'lm_ash'],
+                           [1.05,2.35,0.4,'lm_ash'],[1.55,2.5,0.44,'lm_ash']]) disc(k, x, y, r);
+
+  // 2. Wat Arun: two-tier terrace with stairway, central prang of ledged tiers, four smaller prangs, spires
+  cx = mid - 1.8*u;
+  rect('lm_sand', -1.0, 0, 1.0, 0.16);   rect('lm_orange', -1.0, 0.16, 1.0, 0.2);
+  rect('lm_sand', -0.82, 0.2, 0.82, 0.38); rect('lm_orange', -0.82, 0.38, 0.82, 0.42);
+  poly('lm_grey', [[-0.3,0],[0.3,0],[0.16,0.42],[-0.16,0.42]]);                    // stairway
+  rect('lm_sand', -0.44, 0.42, 0.44, 0.64); rect('lm_orange', -0.48, 0.64, 0.48, 0.69);
+  rect('lm_light', -0.07, 0.46, 0.07, 0.62);                                      // doorway
+  prang(0, 0.69, 0.38, 0.045, 7, 0.15);                                           // central prang, top at ~2.09
+  poly('lm_yellow', [[-0.09,2.09],[0.09,2.09],[0,2.35]]); rect('lm_navy', -0.04, 2.35, 0.04, 2.75);
+  for (const s of [-1, 1]) {
+    const x = s*0.68;
+    rect('lm_sand', x-0.2, 0.42, x+0.2, 0.52);
+    prang(x, 0.52, 0.17, 0.03, 4, 0.13);                                          // top at ~1.24
+    poly('lm_yellow', [[x-0.07,1.24],[x+0.07,1.24],[x,1.45]]); rect('lm_navy', x-0.04, 1.45, x+0.04, 1.7);
+  }
+
+  // 3. King's College Chapel: long hall of tall pointed windows between buttresses, parapet and lead roof,
+  //    two pinnacled turrets at each end
+  cx = mid + 1.5*u;
+  rect('lm_green', -1.35, -turf, 1.35, 0.03);                                      // lawn in front of the chapel
+  for (const s of [-1, 1]) { rect('lm_grey', s*0.9-0.06, 0, s*0.9+0.06, 1.4); poly('lm_navy', [[s*0.9-0.08,1.4],[s*0.9+0.08,1.4],[s*0.9,1.65]]); }
+  rect('lm_sand', -1.0, 0, 1.0, 0.95);
+  rect('lm_grey', -1.0, 0, 1.0, 0.1);
+  rect('lm_sand', -1.0, 0.95, 1.0, 1.02);
+  poly('lm_grey', [[-0.9,1.02],[-0.7,1.2],[0.7,1.2],[0.9,1.02]]);                 // lead roof
+  for (let i = 0; i < 6; i++) { const c = -0.65 + i*0.26;
+    rect('lm_navy', c-0.08, 0.18, c+0.08, 0.68); poly('lm_navy', [[c-0.08,0.68],[c+0.08,0.68],[c,0.86]]); }
+  for (let i = 0; i <= 6; i++) { const x = -0.78 + i*0.26;                         // buttresses with pinnacles
+    rect('lm_grey', x-0.04, 0, x+0.04, 1.02); poly('lm_grey', [[x-0.05,1.02],[x+0.05,1.02],[x,1.14]]); }
+  for (const s of [-1, 1]) {
+    const x = s*1.04;
+    rect('lm_sand', x-0.07, 0, x+0.07, 1.5); rect('lm_grey', x+(s>0?0:-0.07), 0, x+(s>0?0.07:0), 1.5);
+    poly('lm_navy', [[x-0.09,1.5],[x+0.09,1.5],[x,1.8]]); rect('lm_orange', x-0.025, 1.8, x+0.025, 1.95);
+    rect('lm_navy', x-0.03, 0.9, x+0.03, 1.2);
+  }
+
+  // 4. Heidelberg Castle: wooded Königstuhl hill, red-sandstone ruin: split Powder Tower, roofless
+  //    Ottheinrichsbau with rows of empty windows, steep-roofed Friedrichsbau, bell tower; old-town roofs below
+  cx = mid + 5.3*u;
+  rect('lm_green', -1.6, -turf, 1.6, 0.03);                                        // turf below the old town
+  poly('lm_green', [[-1.5,0],[-1.4,0.35],[-1.15,0.7],[-0.8,1.05],[-0.3,1.4],[0.3,1.5],[0.85,1.45],[1.2,1.15],[1.4,0.6],[1.5,0]]);
+  for (const [x,y,r] of [[-1.2,0.5,0.2],[-0.95,0.88,0.22],[-0.5,1.25,0.22],[0.0,1.4,0.2],[0.6,1.42,0.22],[1.05,1.15,0.22],[1.3,0.75,0.2]])
+    disc('lm_green2', x, y, r);
+  rect('lm_rust', -1.35, 0.3, 1.3, 0.48);                                         // terrace wall
+  poly('lm_orange', [[-1.3,0.46],[-0.7,0.46],[-0.7,0.9],[-0.85,1.05],[-0.95,0.95],[-1.0,1.3],[-1.3,1.3]]);   // Powder Tower, cleaved
+  poly('lm_red', [[-1.0,0.46],[-0.7,0.46],[-0.7,0.9],[-0.85,1.05],[-0.95,0.95],[-1.0,1.3]]);                 // its shaded broken face
+  rect('lm_orange', -1.3, 1.3, -1.2, 1.4); rect('lm_orange', -1.12, 1.3, -1.02, 1.4);                        // crenellations
+  rect('lm_red', -0.62, 0.46, 0.15, 1.4);                                                                    // Ottheinrichsbau
+  poly('lm_red', [[-0.62,1.4],[-0.4,1.52],[-0.2,1.4],[0.0,1.52],[0.15,1.4]]);                                // ragged top
+  for (const y of [0.78, 1.0, 1.22]) for (let i = 0; i < 4; i++) rect('lm_light', -0.56+i*0.19, y, -0.45+i*0.19, y+0.15);
+  rect('lm_light', -0.2, 0.5, -0.05, 0.7);                                                                   // portal
+  poly('lm_navy', [[0.25,1.25],[0.85,1.25],[0.8,1.72],[0.35,1.72]]);                                         // Friedrichsbau roof
+  rect('lm_orange', 0.2, 0.46, 0.85, 1.25);
+  for (const [a,b,h] of [[0.2,0.4,1.55],[0.4,0.6,1.65],[0.6,0.85,1.5]]) poly('lm_orange', [[a,1.25],[b,1.25],[(a+b)/2,h]]);
+  for (const y of [0.62, 0.86, 1.08]) for (const x of [0.28, 0.46, 0.64]) rect('lm_light', x, y, x+0.1, y+0.14);
+  rect('lm_red', 0.9, 0.46, 1.2, 1.6); poly('lm_navy', [[0.88,1.6],[1.22,1.6],[1.05,2.0]]);                  // bell tower
+  rect('lm_light', 0.99, 0.85, 1.07, 1.0); rect('lm_light', 0.99, 1.2, 1.07, 1.35);
+  for (let x = -1.4; x < 1.4; x += 0.26) {                                                                   // old-town roofs
+    rect('lm_rust', x, 0.05, x+0.22, 0.14); poly('lm_orange', [[x-0.02,0.14],[x+0.24,0.14],[x+0.11,0.28]]); }
+
+  lmMask = g.getImageData(0, 0, cv.width, lmH).data;
+}
+
+/* ── TREE (commented out): Darwin-style branching sketch. To use it again, uncomment this block, the 'tree'
+   lines in `mode` and `getRegion`, the tree entries in CHAR_POOL and COLOR, and the buildTreeMask() call in buildGrid.
+Drawn once on an offscreen canvas; each letter cell
+   asks whether its centre pixel is inside the drawing. Red channel marks the accent parts. */
+/*
+let treeMask = null;
+function buildTreeMask() {
+  const o = document.createElement('canvas'); o.width = cv.width; o.height = VH;
+  const g = o.getContext('2d');
+  // Hand-designed asymmetric tree: a = angle relative to parent (deg), l = length (fraction of viewport height)
+  const T = {a:0, l:.20, c:[
+    {a:-32, l:.19, c:[
+      {a:-38, l:.16, c:[{a:-28, l:.12}, {a:22, l:.14}]},
+      {a: 14, l:.17, c:[{a:-30, l:.11}, {a:10, l:.13}, ]},
+    ]},
+    {a: 26, l:.18, c:[
+      {a:-16, l:.15, c:[{a:-24, l:.12}, {a:26, l:.10}]},
+      {a: 34, l:.17, c:[{a:  0, l:.15, c:[{a:-20, l:.09}, {a:22, l:.09}]}, {a:42, l:.11}]},
+    ]},
+  ]};
+  function branch(n, x, y, ang, level) {
+    ang += n.a*Math.PI/180;
+    const len = n.l*VH, x1 = x + len*Math.sin(ang), y1 = y - len*Math.cos(ang);
+    g.strokeStyle = '#000'; g.lineCap = 'round'; g.lineWidth = Math.max(18, 46 - level*9);
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x1, y1); g.stroke();
+    if (!n.c) { g.fillStyle = '#f00'; g.beginPath(); g.arc(x1, y1, 17, 0, 7); g.fill(); return; }  // tip: accent dot
+    for (const k of n.c) branch(k, x1, y1, ang, level + 1);
+  }
+  branch(T, cv.width*0.5, VH*0.92, 0, 0);
+  treeMask = g.getImageData(0, 0, o.width, o.height).data;
+}
+function treeRegion(col, row) {
+  const x = Math.floor((col+0.5)*CW), y = Math.floor((row+0.5)*CH);
+  if (y >= VH || x >= cv.width) return null;
+  const i = (y*cv.width + x)*4;
+  if (treeMask[i+3] < 110) return null;
+  return treeMask[i] > 128 ? 'tree_accent' : 'tree_branch';
+}
+
+*/
+
+const getRegion = mode==='fucus' ? (c,r) => maskRegion(c,r,FK) : mode==='landmarks' ? (c,r) => maskRegion(c,r,LM)
+   /* : mode==='tree' ? treeRegion */
+               : mode==='none'   ? () => null    : fishRegion;
+
+const CHAR_POOL = {
+  fish_dark:GC, fish_light:AT, fish_fin:ALL, fish_eye:ALL,
+  fuc_hold:GC, fuc_stipe:GC, fuc_mid:GC, fuc_thallus:AT, fuc_recept:GC,
+  // tree_branch:ALL, tree_accent:ALL,
+};
+const rndFrom = p => p[Math.random()*p.length|0];
+
+// Colours as in images/dna-bg.html, except: filler letters are light grey, fish_light is deepened
+// (the original is almost white), and the tree uses the site's navy (#10375C) and orange (#EB8317).
+const COLOR = {
+  _bg:'rgba(165, 170, 180, 0.2)',
+  fish_dark:'rgba(16, 55, 92, 0.75)',   fish_light:'rgba(124, 157, 194, 0.85)',
+  fish_fin:'rgba(26, 77, 154, 0.7)',   fish_eye:'rgba(255,208,16,1.00)',
+  fuc_hold:   'rgba(48,32,12,0.92)',
+  fuc_stipe:  'rgba(84,56,20,0.90)',
+  fuc_mid:    'rgba(68,48,16,0.92)',
+  fuc_thallus:'rgba(94,122,42,0.83)',
+  fuc_recept: 'rgba(138,110,42,0.88)',
+  // tree_branch:'rgba(16,55,92,0.90)',  tree_accent:'rgba(235,131,23,0.95)',
+};
+for (const k in LM) COLOR[k] = LM[k][3];
+
+function buildGrid() {
+  if (mode==='landmarks') buildLandmarkMask();
+  if (mode==='fucus') buildFucusMask();
+  // if (mode==='tree') buildTreeMask();
+  cols=Math.ceil(cv.width/CW)+1; rows=Math.ceil(cv.height/CH)+1;
+  grid=new Array(rows*cols);
+  for (let r=0;r<rows;r++) for (let c=0;c<cols;c++) {
+    const reg=getRegion(c,r), pool=reg?(CHAR_POOL[reg]||ALL):ALL, slow=reg!==null;
+    grid[r*cols+c]={reg,ch:rndFrom(pool),
+      timer:(Math.random()*(slow?55:10))|0,
+      maxT:slow?55+(Math.random()*50|0):7+(Math.random()*10|0)};
+  }
+}
+
+// Only the rows near the viewport are animated/redrawn (~20 fps); the rest stay as last drawn.
+let last = 0;
+function render(t) {
+  requestAnimationFrame(render);
+  if (t - last < 50) return;
+  last = t;
+  const r0=Math.max(0,Math.floor((window.scrollY-VH)/CH)), r1=Math.min(rows-1,Math.ceil((window.scrollY+2*VH)/CH));
+  ctx.clearRect(0,r0*CH,cv.width,(r1-r0+1)*CH);
+  ctx.font=`${FS}px "Courier New",Courier,monospace`;
+  ctx.textBaseline='top';
+  const B={};
+  for (let r=r0;r<=r1;r++) {
+    const y=r*CH;
+    for (let c=0;c<cols;c++) {
+      const cell=grid[r*cols+c];
+      if ((cell.timer-=3)<0){const p=cell.reg?(CHAR_POOL[cell.reg]||ALL):ALL;cell.ch=rndFrom(p);cell.timer=cell.maxT;}
+      const ck=cell.reg?(COLOR[cell.reg]||COLOR._bg):COLOR._bg;
+      if (!B[ck]) B[ck]=[];
+      B[ck].push(cell.ch,c*CW,y);
+    }
+  }
+  for (const [col,items] of Object.entries(B)) {
+    ctx.font=`${col===COLOR._bg?'':'bold '}${FS}px "Courier New",Courier,monospace`;   // drawing letters bold
+    ctx.fillStyle=col;
+    for (let i=0;i<items.length;i+=3) ctx.fillText(items[i],items[i+1],items[i+2]);
+  }
+}
+
+// Size the spacer to the drawing, then size the canvas to the whole page (body's own height, which excludes the canvas).
+let w0=0, h0=0, a0=0, timer;
+function resize() {
+  const w=document.documentElement.clientWidth;
+  VH=window.innerHeight;
+  geo=metrics(w);
+  if (spacer) spacer.style.height=Math.ceil(geo.up+geo.down+2*PAD)+'px';
+  const h=Math.ceil(Math.max(VH, document.body.getBoundingClientRect().height));
+  const a=spacer ? Math.round(spacer.getBoundingClientRect().top+window.scrollY+PAD+geo.up)   // drawing sits inside the spacer
+                 : Math.round(VH*geo.fallback);
+  if (w===w0 && h===h0 && a===a0) return;
+  w0=w; h0=h; a0=a; anchorY=a;
+  cv.width=w; cv.height=h;
+  buildGrid();
+}
+const schedule = () => { clearTimeout(timer); timer=setTimeout(resize,150); };
+window.addEventListener('resize',schedule);
+new ResizeObserver(schedule).observe(document.body);   // page grows once images/plots load
+resize();
+render(performance.now());   // draw at once, then keep going frame by frame
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
