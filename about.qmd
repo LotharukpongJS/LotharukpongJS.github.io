@@ -5,14 +5,18 @@ editor: visual
 lang: en-GB
 ---
 
-![](images/aboutme.png)
+I was born in Kagoshima (Japan), grew up in Bangkok (Thailand) and studied in London (BSc. in Biological Sciences from [Imperial College London](https://www.imperial.ac.uk/)), Cambridge (MPhil in Zoology from [University of Cambridge](https://www.cam.ac.uk/)) and Tübingen (PhD in Bioinformatics from [Max Planck Institute for Biology Tübingen](https://www.bio.mpg.de/), *summa cum laude*). My PhD supervisors were Susana Coelho (director::[Department for Algal Development and Evolution](https://www.bio.mpg.de/48867/algal-development-and-evolution-s)) and Hajk-Georg Drost (group leader::[Computational Biology Group](https://drostlab.com/), now associate professor of Digital Biology in Dundee).
 
-I was born in Kagoshima (Japan), grew up in Bangkok (Thailand) and studied in London (BSc. in Biological Sciences from [Imperial College London](https://www.imperial.ac.uk/)), Cambridge (MPhil in Zoology from [University of Cambridge](https://www.cam.ac.uk/)) and Tübingen (PhD in Bioinformatics from [Max Planck Institute for Biology Tübingen](https://www.bio.mpg.de/), *summa cum laude*)[^1].
-
-[^1]: PhD supervisors: Susana Coelho (director::[Department for Algal Development and Evolution](https://www.bio.mpg.de/48867/algal-development-and-evolution-s)) and Hajk-Georg Drost (group leader::[Computational Biology Group](https://drostlab.com/), now associate professor in Dundee).
+<div id="dna-spacer" aria-hidden="true"></div>
 
 I am now based in Heidelberg at the [Centre for Organismal Studies](https://www.cos.uni-heidelberg.de/de) (Heidelberg University) in the lab of [Lauren Saunders](https://www.saunders-lab.com). I am funded through the [Health + Life Science Alliance *Heidelberg Mannheim*](https://www.health-life-sciences.de)*.*
 
+Aside from my direct research projects, I am generally interested in bioinformatics, developmental biology and informations-thinking in biology.
+
+See more: [`ORCID`](https://orcid.org/0000-0002-3475-0980) :: [`google scholar`](https://scholar.google.com/citations?user=2HiLuNEAAAAJ&hl) :: [`Bluesky`](https://bsky.app/profile/sodail.bsky.social) :: [`X/twitter`](https://twitter.com/SodaiL)
+
+````{=html}
+<!-- 
 ```{r}
 #| label: load-packages
 #| include: false
@@ -76,7 +80,5 @@ ggplot() +
     "Other" = scales::alpha("#EB8317", 0.1)))
 
 ```
-
-Aside from my direct research projects, I am generally interested in bioinformatics, developmental biology and informations-thinking in biology.
-
-See more: [`ORCID`](https://orcid.org/0000-0002-3475-0980) :: [`google scholar`](https://scholar.google.com/citations?user=2HiLuNEAAAAJ&hl) :: [`Bluesky`](https://bsky.app/profile/sodail.bsky.social) :: [`X/twitter`](https://twitter.com/SodaiL)
+ -->
+````

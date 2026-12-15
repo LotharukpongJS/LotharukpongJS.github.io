@@ -8,7 +8,7 @@ author:
   contacts:
     - icon: fa brands envelope
       text: sodai.lotharukpong@cos.uni-heidelberg.de
-      url: "sodai.lotharukpong@cos.uni-heidelberg.de"
+      url: "mailto:sodai.lotharukpong@cos.uni-heidelberg.de"
     - icon: fa brands orcid
       text: 0000-0002-3475-0980
       url: https://orcid.org/0000-0002-3475-0980

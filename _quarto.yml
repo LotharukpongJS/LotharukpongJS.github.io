@@ -19,6 +19,7 @@ format:
   html:
     theme: simplex
     css: styles.css
+    include-after-body: _dna-bg.html
     fontsize: 1.1em
     linestretch: 1.7
     toc: true
